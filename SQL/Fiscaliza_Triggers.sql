@@ -1,10 +1,4 @@
 
--- ==============================================================================
--- FiscalizaÊ - Sistema de Fiscalização de Obras Públicas
--- Universidade Federal do Ceará - Campus Quixadá
--- RECURSOS AVANÇADOS: TRIGGERS, VIEWS E ÍNDICES
--- ==============================================================================
-
 BEGIN;
 
 -- ------------------------------------------------------------------------------
