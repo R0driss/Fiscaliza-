@@ -1,10 +1,4 @@
 
--- ============================================================
--- FiscalizaÊ - Sistema de Fiscalização de Obras Públicas
--- Fundamentos de Bancos de Dados
--- Universidade Federal do Ceará - Campus Quixadá
--- ============================================================
-
 -- Criação das Tabelas Principais (Entidades Fortes)
 
 -- Módulo 01 - Acesso e Usuários
