@@ -1,12 +1,3 @@
-
--- ============================================================
--- FiscalizaÊ - Sistema de Fiscalização de Obras Públicas
--- Fundamentos de Bancos de Dados
--- Universidade Federal do Ceará - Campus Quixadá
--- Povoamento do Banco de Dados
--- Todos os dados são fictícios e destinados a testes.
--- ============================================================
-
 BEGIN;
 
 -- ==========================================
