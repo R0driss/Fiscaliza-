@@ -3,6 +3,7 @@
 
 -- Módulo 01 - Acesso e Usuários
 BEGIN;
+
 CREATE TABLE cidadao (
   id_cidadao SERIAL PRIMARY KEY,
   nome VARCHAR(150) NOT NULL,
@@ -172,4 +173,5 @@ ALTER TABLE medicao ADD CHECK (percentual_executado BETWEEN 0 AND 100);
 -- Validação das datas
 
 ALTER TABLE obra_publica ADD CHECK (previsao_conclusao >= data_inicio);
+
 COMMIT;
