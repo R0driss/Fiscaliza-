@@ -1,6 +1,10 @@
 # FiscalizaÊ — Interface de gerenciamento de pagamentos
+## Identificação
 
-Implementação individual de Davylla Maria Lima Oliveira — Universidade Federal do Ceará, Campus Quixadá. Projeto da disciplina de Fundamentos de Bancos de Dados (2026.2).
+- Desenvolvedor: Davylla Maria
+- Universidade Federal do Ceará — Campus Quixadá
+- Curso: Engenharia de Computação
+- Disciplina: Fundamentos de Bancos de Dados
 
 ## Funcionalidades
 
