@@ -365,6 +365,47 @@ Caso deseje executar com atualização automática durante o desenvolvimento:
 ```bash
 panel serve Fiscaliza.ipynb --autoreload --show
 ```
+## Implementação Individual — Davylla
+
+A interface individual é voltada ao gerenciamento e acompanhamento financeiro das obras públicas cadastradas no FiscalizaÊ.
+
+### Tecnologias utilizadas
+
+- Python
+- Panel
+- Pandas
+- SQLAlchemy
+- psycopg2
+- PostgreSQL
+- HTML e CSS
+
+### Funcionalidades implementadas
+
+- Dashboard com indicadores financeiros globais.
+- Cadastro, consulta, edição e exclusão de pagamentos.
+- Seleção e consulta individual de obras públicas.
+- Indicadores de valor contratado, total pago e saldo restante.
+- Barra de progresso da execução financeira.
+- Relatório financeiro consolidado.
+- Validação de campos obrigatórios.
+- Tratamento de exceções e restrições de integridade.
+- Confirmação de exclusão de registros.
+
+A interface utiliza a view `vw_relatorio_financeiro` e respeita as regras de negócio estabelecidas pelo trigger `trg_verificar_limite_pagamento`.
+
+### Operações CRUD
+
+| Tabela | Inserir | Consultar | Editar | Excluir |
+|---|---|---|---|---|
+| Pagamento | ✅ | ✅ | ✅ | ✅ |
+
+### Instalação e execução
+
+As instruções completas para instalação das dependências, configuração do PostgreSQL, execução da aplicação e validação das funcionalidades estão disponíveis em:
+
+[Documentação da interface de Davylla](App/Davylla/README.md)
+
+As duas interfaces do FiscalizaÊ utilizam o mesmo banco de dados e podem ser executadas independentemente.
 
 ## Integridade e Segurança dos Dados
 
