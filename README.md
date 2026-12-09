@@ -42,23 +42,25 @@ O repositório está organizado da seguinte forma:
 
 2. [App/Rodrigo](App/Rodrigo): implementação individual da interface desenvolvida por Rodrigo.
 
-3. [Fiscaliza.ipynb](App/Rodrigo/Fiscaliza.ipynb): notebook principal da interface gráfica desenvolvida em Panel.
+3. [App/Davylla](App/Davylla): implementação individual da interface de gerenciamento de pagamentos e acompanhamento financeiro das obras públicas, desenvolvida por Davylla.
 
-4. [.env-example](App/Rodrigo/.env-example): modelo de configuração das credenciais do banco de dados.
+4. [Fiscaliza.ipynb](App/Rodrigo/Fiscaliza.ipynb): notebook principal da interface gráfica desenvolvida em Panel.
 
-5. [requirements.txt](App/Rodrigo/requirements.txt): dependências necessárias para execução da aplicação.
+5. [.env-example](App/Rodrigo/.env-example): modelo de configuração das credenciais do banco de dados.
 
-6. [Módulos/Modelo ER](M%C3%B3dulos/Modelo%20ER): diagramas conceituais e divisão dos módulos de negócio.
+6. [requirements.txt](App/Rodrigo/requirements.txt): dependências necessárias para execução da aplicação.
 
-7. [Módulos/Modelos Relacionais](M%C3%B3dulos/Modelos%20Relacionais): esquema relacional do banco de dados.
+7. [Módulos/Modelo ER](M%C3%B3dulos/Modelo%20ER): diagramas conceituais e divisão dos módulos de negócio.
 
-8. [Relatórios](Relat%C3%B3rios): documentação técnica das etapas de modelagem e implementação.
+8. [Módulos/Modelos Relacionais](M%C3%B3dulos/Modelos%20Relacionais): esquema relacional do banco de dados.
 
-9. [Fiscaliza(tabelas).sql](SQL/Fiscaliza%28tabelas%29.sql): criação das tabelas, chaves primárias, chaves estrangeiras e restrições de integridade.
+9. [Relatórios](Relat%C3%B3rios): documentação técnica das etapas de modelagem e implementação.
 
-10. [Fiscaliza(inserts).sql](SQL/Fiscaliza%28inserts%29.sql): inserção dos dados iniciais.
+10. [Fiscaliza(tabelas).sql](SQL/Fiscaliza%28tabelas%29.sql): criação das tabelas, chaves primárias, chaves estrangeiras e restrições de integridade.
 
-11. [Fiscaliza_Triggers.sql](SQL/Fiscaliza_Triggers.sql): triggers, views, índices e regras automatizadas do banco de dados.
+11. [Fiscaliza(inserts).sql](SQL/Fiscaliza%28inserts%29.sql): inserção dos dados iniciais.
+
+12. [Fiscaliza_Triggers.sql](SQL/Fiscaliza_Triggers.sql): triggers, views, índices e regras automatizadas do banco de dados.
 
 ### Organização dos Diretórios
 
@@ -66,13 +68,20 @@ O repositório está organizado da seguinte forma:
 Fiscaliza-/
 │
 ├── App/
-│   └── Rodrigo/
-│       ├── Fiscaliza.ipynb
+│   ├── Rodrigo/
+│   │   ├── Fiscaliza.ipynb
+│   │   ├── requirements.txt
+│   │   ├── .env-example
+│   │   ├── .gitignore
+│   │   └── README.md
+│   │
+│   └── Davylla/
+│       ├── pagamentos.py
+│       ├── layout.html
 │       ├── requirements.txt
-│       ├── .env-example
 │       ├── .gitignore
 │       └── README.md
-│
+|
 ├── Módulos/
 │   ├── Modelo ER/
 │   │   ├── Módulo 01 — Acesso e Usuários
@@ -406,6 +415,55 @@ As instruções completas para instalação das dependências, configuração do
 [Documentação da interface de Davylla](App/Davylla/README.md)
 
 As duas interfaces do FiscalizaÊ utilizam o mesmo banco de dados e podem ser executadas independentemente.
+
+### Implementação Individual — Davylla
+
+A interface foi desenvolvida utilizando Python, Panel, Pandas, SQLAlchemy e psycopg2, com personalização visual por meio de HTML e CSS.
+
+A aplicação é destinada ao gerenciamento e acompanhamento financeiro das obras públicas cadastradas no FiscalizaÊ, mantendo a identidade visual compartilhada do projeto.
+
+A implementação está disponível em:
+
+[App/Davylla](App/Davylla)
+
+#### Funcionalidades Implementadas
+
+| Funcionalidade | Situação |
+|---|---|
+| Dashboard financeiro global | Implementado |
+| CRUD de pagamentos | Implementado |
+| Consulta de pagamentos por obra | Implementado |
+| Indicadores financeiros individuais | Implementado |
+| Barra de progresso da execução financeira | Implementado |
+| Filtros de pagamentos | Implementado |
+| Relatório financeiro consolidado | Implementado |
+| Validação de formulários | Implementado |
+| Tratamento de restrições de integridade | Implementado |
+| Confirmação de exclusão | Implementado |
+
+#### Operações CRUD
+
+| Tabela | Create | Read | Update | Delete |
+|---|---|---|---|---|
+| Pagamento | ✅ | ✅ | ✅ | ✅ |
+
+As operações são realizadas diretamente no PostgreSQL, utilizando consultas parametrizadas e controle de transações.
+
+#### Dashboard e Indicadores Financeiros
+
+A interface apresenta indicadores globais e individuais por obra pública:
+
+- Quantidade de pagamentos registrados;
+- Valor total contratado;
+- Total pago;
+- Saldo restante;
+- Percentual de execução financeira.
+
+A aplicação utiliza a view `vw_relatorio_financeiro` para recuperar informações consolidadas e integra-se ao trigger `trg_verificar_limite_pagamento`, responsável por impedir pagamentos que ultrapassem o valor contratado.
+
+#### Instalação e Execução
+
+As instruções completas para configuração do ambiente, instalação das dependências e execução da interface estão disponíveis no [README da implementação individual de Davylla](App/Davylla/README.md).
 
 ## Integridade e Segurança dos Dados
 
